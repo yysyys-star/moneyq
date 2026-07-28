@@ -1,0 +1,19 @@
+{
+  "name": "Money Queue",
+  "short_name": "Money Queue",
+  "description": "A calm queue for the things you're saving up to buy.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf2e8",
+  "theme_color": "#fbf2e8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

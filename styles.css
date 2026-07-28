@@ -1,0 +1,93 @@
+:root{
+  --bg:#fbf2e8;
+  --ink:#3b2e2a;
+  --muted:#a68b7c;
+  --card:#fffdfa;
+  --line:#f0e3d6;
+  --accent:#e2915f;
+  --peach-btn:#f0c6b0;
+  --peach-btn-press:#e9b498;
+  --hero-1:#f8d0b3;
+  --hero-2:#f1b590;
+  --hero-ink:#6b3a22;
+  --focus:#f7ede2;
+  --shadow:0 8px 22px rgba(120,80,50,.10);
+  color-scheme: light;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{color-scheme:light only;background:var(--bg);-webkit-text-size-adjust:100%;forced-color-adjust:none;}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);forced-color-adjust:none;}
+button{cursor:pointer;font:inherit;}
+input{font:inherit;}
+.wrap{width:min(100%,600px);margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));}
+
+.app-header{margin-bottom:4px;}
+.eyebrow{margin:0;font-size:.67rem;font-weight:800;letter-spacing:.12em;color:var(--muted);}
+h1{margin:2px 0 0;font-size:2rem;letter-spacing:-.04em;}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;box-shadow:var(--shadow);}
+
+/* Available to Spend — the manual input */
+.available .eyebrow{margin-bottom:8px;}
+.money-input{display:flex;align-items:baseline;gap:4px;font-size:1.9rem;font-weight:800;letter-spacing:-.05em;color:var(--accent);}
+.money-input>span{font-size:1.4rem;}
+.money-input input{width:100%;border:0;background:transparent;outline:0;padding:0;color:inherit;font:inherit;}
+
+/* Left Over — the optimistic payoff */
+.hero{margin-top:14px;padding:22px;border-radius:24px;border:0;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:var(--hero-ink);box-shadow:var(--shadow);}
+.hero .eyebrow{color:#a2603c;}
+.hero-amount{margin:4px 0 0;font-size:clamp(2.8rem,12vw,4rem);line-height:1;font-weight:850;letter-spacing:-.05em;}
+.hero-copy{margin:9px 0 0;font-size:.82rem;color:#8a4e30;}
+
+/* Planned + Spent */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.stats .card{margin:0;}
+.stat small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.stat .val{margin-top:8px;font-size:1.5rem;font-weight:800;letter-spacing:-.04em;}
+
+.list-title{margin:26px 4px 0;font-size:.67rem;font-weight:800;letter-spacing:.12em;color:var(--muted);}
+#list{margin-top:2px;}
+
+/* Purchase cards */
+.item{margin-top:10px;padding:14px 15px;transition:background .15s;}
+.item .top{display:flex;align-items:center;gap:12px;}
+.check{position:relative;flex:0 0 28px;height:28px;display:grid;place-items:center;cursor:pointer;}
+.check input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;}
+.check .box{width:28px;height:28px;display:grid;place-items:center;border:2px solid #dcc7b7;border-radius:9px;color:transparent;font-weight:900;font-size:.85rem;transition:.15s;}
+.check input:checked + .box{background:var(--accent);border-color:var(--accent);color:#fff;}
+.name{flex:1;min-width:0;border:0;background:transparent;outline:0;font-size:1.05rem;font-weight:650;letter-spacing:-.01em;color:var(--ink);padding:6px 8px;border-radius:9px;}
+.name:focus{background:var(--focus);}
+.amountline{display:flex;align-items:center;margin-top:6px;padding-left:40px;}
+.dollar{font-size:1.05rem;font-weight:750;color:var(--muted);}
+.amount{width:120px;border:0;background:transparent;outline:0;font-size:1.05rem;font-weight:750;letter-spacing:-.02em;color:var(--ink);padding:6px;border-radius:9px;}
+.amount:focus{background:var(--focus);}
+.actions{display:flex;justify-content:flex-end;gap:4px;margin-top:6px;}
+.prio{background:transparent;border:0;color:var(--muted);font-size:.78rem;font-weight:650;padding:9px 11px;border-radius:10px;}
+.prio:active{background:#f4e9dd;color:var(--ink);}
+.prio--del{color:#c67b62;}
+.prio--del:active{background:#f6e4dc;color:#a85a41;}
+.item.done{background:#f7efe6;}
+.item.done .name,.item.done .amount,.item.done .dollar{text-decoration:line-through;opacity:.5;}
+
+.clear-all{display:block;width:100%;margin-top:16px;padding:13px;border:1px solid var(--line);border-radius:14px;background:transparent;color:#b06a52;font-size:.85rem;font-weight:700;}
+.clear-all:active{background:#f6e4dc;}
+
+/* Empty state */
+.empty{margin-top:12px;padding:22px 16px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center;font-size:.9rem;}
+
+/* Add a purchase */
+.add .eyebrow{margin-bottom:2px;}
+.field{display:grid;gap:7px;margin-top:14px;font-size:.8rem;font-weight:700;color:#7c665b;}
+.field>input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:1rem;background:#fffaf4;color:var(--ink);outline:0;}
+.field>input:focus{border-color:var(--accent);}
+.field-money{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 13px;background:#fffaf4;}
+.field-money>span{color:var(--muted);font-weight:750;}
+.field-money input{flex:1;min-width:0;border:0;padding:13px 0;font-size:1rem;background:transparent;color:var(--ink);outline:0;}
+.field-money:focus-within{border-color:var(--accent);}
+.btn-primary{width:100%;margin-top:18px;border:0;border-radius:14px;padding:15px;background:var(--peach-btn);color:#5c3826;font-weight:800;font-size:1rem;}
+.btn-primary:active{background:var(--peach-btn-press);}
+
+@media(min-width:560px){
+  .amount{width:150px;}
+}

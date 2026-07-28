@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf2e8">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Money Queue">
+  <title>Money Queue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-header">
+      <p class="eyebrow">YOUR PURCHASE QUEUE</p>
+      <h1>🛒 Money Queue</h1>
+    </header>
+
+    <section class="card available">
+      <p class="eyebrow">AVAILABLE TO SPEND</p>
+      <div class="money-input"><span>$</span><input id="budget" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Available to spend"></div>
+    </section>
+
+    <section class="hero">
+      <p class="eyebrow">LEFT OVER</p>
+      <p class="hero-amount" id="leftover">$0.00</p>
+      <p class="hero-copy">What’s still yours after everything you’ve actually bought.</p>
+    </section>
+
+    <section class="stats">
+      <article class="card stat"><small>Planned Purchases</small><div class="val" id="planned">$0.00</div></article>
+      <article class="card stat"><small>Amount Spent</small><div class="val" id="spent">$0.00</div></article>
+    </section>
+
+    <p class="list-title">THE QUEUE</p>
+    <p class="empty" id="empty" hidden>Nothing queued yet — add something you’re looking forward to.</p>
+    <div id="list"></div>
+    <button id="clearAll" class="clear-all" type="button" hidden>Clear the whole queue</button>
+
+    <section class="card add">
+      <p class="eyebrow">ADD A PURCHASE</p>
+      <label class="field">Purchase name
+        <input id="newName" placeholder="Something you want…" maxlength="60" autocomplete="off">
+      </label>
+      <label class="field">Amount
+        <span class="field-money"><span>$</span><input id="newAmount" inputmode="decimal" placeholder="0.00" autocomplete="off"></span>
+      </label>
+      <button id="addBtn" class="btn-primary" type="button">Add to queue</button>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
